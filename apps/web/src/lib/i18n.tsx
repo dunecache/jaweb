@@ -31,7 +31,8 @@ const STRINGS: Record<Locale, Record<string, string>> = {
     refresh: "Refresh",
     disconnected: "Connection lost. Retrying…",
     loading: "Loading",
-    emptyHistory: "No closed exercises yet.",
+    emptyHistory:
+      "No closed exercises yet. Answers from live exercises stay hidden until they close.",
     yourHistory: "Your history",
     historyHint: "Answers and grades from past exercises.",
     answeredOf: "{count} of {total} answered",
@@ -105,7 +106,8 @@ const STRINGS: Record<Locale, Record<string, string>> = {
     refresh: "Actualiser",
     disconnected: "Connexion perdue. Nouvelle tentative…",
     loading: "Chargement",
-    emptyHistory: "Aucun exercice terminé.",
+    emptyHistory:
+      "Aucun exercice terminé pour le moment. Les réponses des exercices en direct restent masquées jusqu'à leur clôture.",
     yourHistory: "Votre historique",
     historyHint: "Réponses et notes des exercices passés.",
     answeredOf: "{count} sur {total} répondu",
@@ -179,7 +181,7 @@ const STRINGS: Record<Locale, Record<string, string>> = {
     refresh: "تحديث",
     disconnected: "انقطع الاتصال. إعادة المحاولة…",
     loading: "جار التحميل",
-    emptyHistory: "لا توجد تمارين منتهية بعد.",
+    emptyHistory: "لا توجد تمارين منتهية بعد. تظل إجابات التمارين المباشرة مخفية إلى حين إغلاقها.",
     yourHistory: "سجلك",
     historyHint: "إجاباتك ودرجاتك من التمارين السابقة.",
     answeredOf: "{count} من {total} تمت الإجابة",

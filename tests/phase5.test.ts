@@ -200,3 +200,20 @@ describe("monitor", () => {
     }
   });
 });
+
+describe("teacher submissions", () => {
+  it("includes question options so choice answers render as labels", async () => {
+    const response = await app.request(`/api/teacher/submissions?exerciseId=${exerciseId}`, {
+      headers: { cookie: `${SESSION_COOKIE}=${teacherToken}` },
+    });
+    expect(response.status).toBe(200);
+    const body = (await response.json()) as Array<{
+      options: Array<{ id: string; text: string }> | null;
+    }>;
+    expect(body).toHaveLength(1);
+    expect(body[0]?.options).toEqual([
+      { id: "a", text: "A" },
+      { id: "b", text: "B" },
+    ]);
+  });
+});

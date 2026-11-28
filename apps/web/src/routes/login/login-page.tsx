@@ -4,7 +4,6 @@ import { type FormEvent, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { PasswordInput } from "@/components/app/password-input";
-import { useToast } from "@/components/app/toaster";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,7 +16,6 @@ export function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const queryClient = useQueryClient();
-  const { toast } = useToast();
   const navigate = useNavigate();
 
   const mutation = useMutation({
@@ -32,7 +30,6 @@ export function LoginPage() {
       queryClient.setQueryData(meQueryKey, user);
       navigate(user.role === "teacher" ? "/teacher" : "/student", { replace: true });
     },
-    onError: () => toast("Sign-in failed. Check your credentials."),
   });
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -44,7 +41,7 @@ export function LoginPage() {
     mutation.error instanceof ApiError
       ? mutation.error.envelope.error.message
       : mutation.error
-        ? "Could not sign in. Try again."
+        ? "Could not reach the server. Check your connection and try again."
         : null;
 
   return (

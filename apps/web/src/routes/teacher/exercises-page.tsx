@@ -108,18 +108,22 @@ export function ExercisesPage() {
   const hasFilters = Boolean(moduleFilter || status);
   const moduleTitles = new Map((modules.data ?? []).map((item) => [item.id, item.title]));
   const groups = groupByModule(exercises.data ?? [], moduleTitles);
+  const moduleNameOf = (id: string) => moduleTitles.get(id) ?? "Other";
 
   return (
     <div className="space-y-8">
       <LiveExercisesStrip
         items={liveSource.data?.filter((item) => item.status === "live") ?? []}
         classNameOf={classNameOf}
+        moduleNameOf={moduleNameOf}
       />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-serif text-3xl font-semibold text-foreground">Exercises</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Draft, schedule, and go live per class.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Draft, schedule, and go live per class.
+          </p>
         </div>
         <Button variant="outline" aria-expanded={showForm} onClick={() => setShowForm(!showForm)}>
           {showForm ? "Hide form" : "New draft"}

@@ -23,6 +23,7 @@ const teacherSubmissionColumns = {
   exerciseTitle: exercises.title,
   questionPrompt: questions.prompt,
   questionPoints: questions.points,
+  options: questions.options,
   studentUsername: users.username,
   studentDisplayName: users.displayName,
   answer: submissions.answer,

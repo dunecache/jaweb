@@ -12,9 +12,12 @@ const POLICY = {
 // The native binding has no working Android/Termux build (it exits with SIGILL).
 // Local dev there uses hash-wasm's Argon2id with the same params and standard
 // PHC-encoded strings, so hashes remain portable between the two backends.
+// ARGON2_BACKEND=wasm opts into the portable backend on hosts whose CPU lacks
+// the instructions required by the native binding.
 // Imports stay dynamic because importing the native package at all loads the
 // binding eagerly.
-const native = process.platform === "android" ? undefined : await import("@node-rs/argon2");
+const useWasm = process.platform === "android" || process.env.ARGON2_BACKEND === "wasm";
+const native = useWasm ? undefined : await import("@node-rs/argon2");
 
 export async function hashPassword(password: string): Promise<string> {
   if (native !== undefined) return native.hash(password, POLICY);

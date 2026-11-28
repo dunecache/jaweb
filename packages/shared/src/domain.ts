@@ -278,6 +278,7 @@ export const teacherSubmissionSchema = z.object({
   exerciseTitle: z.string(),
   questionPrompt: z.string(),
   questionPoints: z.number().int(),
+  options: z.array(optionSchema).nullable(),
   studentUsername: z.string(),
   studentDisplayName: z.string(),
   answer: answerSchema.nullable(),

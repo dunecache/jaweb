@@ -112,6 +112,15 @@ beforeAll(async () => {
     classId,
     createdAt: nowIso(),
   });
+  await db.insert(users).values({
+    id: newId(),
+    username: "archived-student",
+    displayName: "Archived Student",
+    role: "student",
+    passwordHash: studentHash,
+    createdAt: nowIso(),
+    archivedAt: nowIso(),
+  });
 });
 
 describe("auth", () => {
@@ -145,12 +154,57 @@ describe("auth", () => {
       body: JSON.stringify({ username: "nobody", password: "wrong-pass" }),
     });
     expect(locked.status).toBe(429);
+    expect(((await locked.json()) as { error: { message: string } }).error.message).toContain(
+      "Try again in",
+    );
     const other = await request("/api/auth/login", {
       method: "POST",
       headers,
       body: JSON.stringify(teacherCreds),
     });
     expect(other.status).toBe(200);
+  });
+
+  it("shows the same actionable message for unknown users and wrong passwords", async () => {
+    const headers = { "content-type": "application/json", "x-forwarded-for": "10.1.0.20" };
+    const missing = await request("/api/auth/login", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ username: "missing-user-1", password: "student-pass-1" }),
+    });
+    const wrong = await request("/api/auth/login", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ username: "student", password: "definitely-wrong" }),
+    });
+    expect(missing.status).toBe(401);
+    expect(wrong.status).toBe(401);
+    const missingBody = (await missing.json()) as { error: { message: string } };
+    expect(missingBody).toEqual(await wrong.json());
+    expect(missingBody.error.message).toContain("Incorrect username or password");
+    expect(missingBody.error.message).toContain("account is active");
+  });
+
+  it("explains inactivity only when the supplied credentials are correct", async () => {
+    const headers = { "content-type": "application/json", "x-forwarded-for": "10.1.0.21" };
+    const inactive = await request("/api/auth/login", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ username: "archived-student", password: "student-pass-1" }),
+    });
+    expect(inactive.status).toBe(401);
+    expect(((await inactive.json()) as { error: { message: string } }).error.message).toBe(
+      "This account is inactive. Ask your teacher to reactivate it.",
+    );
+    const wrongPassword = await request("/api/auth/login", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ username: "archived-student", password: "definitely-wrong" }),
+    });
+    expect(wrongPassword.status).toBe(401);
+    expect(
+      ((await wrongPassword.json()) as { error: { message: string } }).error.message,
+    ).toContain("Incorrect username or password");
   });
 
   it("rejects invalid origins on mutations", async () => {

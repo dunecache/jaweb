@@ -24,8 +24,7 @@ export function gradeObjective(question: QuestionDto, answer: Answer): number | 
     if (exact) return 1;
     if (!question.partialCredit || correct.length === 0) return 0;
     const hits = [...selected].filter((id) => correctSet.has(id)).length;
-    const misses = selected.size - hits;
-    return Math.max(0, Math.min(1, (hits - misses) / correct.length));
+    return Math.max(0, Math.min(1, hits / correct.length));
   }
   return null;
 }

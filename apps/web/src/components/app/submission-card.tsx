@@ -1,4 +1,4 @@
-import { type Answer, deriveVerdict, type TeacherSubmission, type Verdict } from "@jaweb/shared";
+import { deriveVerdict, type TeacherSubmission, type Verdict } from "@jaweb/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -7,7 +7,9 @@ import { useToast } from "@/components/app/toaster";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { answerText as answerDisplayText } from "@/lib/answer-display";
 import { ApiError, apiRequest } from "@/lib/api";
+import { formatDateTime } from "@/lib/format";
 import { reviewKey } from "@/lib/grading-queries";
 
 const VERDICT_STYLE: Record<Verdict, string> = {
@@ -32,11 +34,10 @@ function messageOf(error: unknown, fallback: string): string {
   return error instanceof ApiError ? error.envelope.error.message : fallback;
 }
 
-function answerText(answer: Answer | null): string {
-  if (!answer) return "No answer recorded.";
-  if (answer.kind === "free_text") return answer.text || "(empty answer)";
-  if (answer.kind === "single_choice") return `Selected option ${answer.optionId}`;
-  return `Selected options: ${answer.optionIds.join(", ") || "none"}`;
+function answerText(submission: TeacherSubmission): string {
+  if (!submission.answer) return "No answer recorded.";
+  const text = answerDisplayText(submission.answer, submission.options ?? null);
+  return text.trim() ? text : "(empty answer)";
 }
 
 function statusLabel(status: TeacherSubmission["status"]): string {
@@ -98,8 +99,9 @@ export function SubmissionCard({ submission }: { submission: TeacherSubmission }
             </span>
           </p>
           <p className="text-xs text-muted-foreground">
-            Submitted {submission.submittedAt} · {statusLabel(submission.status)} · graded by{" "}
-            {submission.gradedBy ?? "—"}
+            Submitted{" "}
+            <time dateTime={submission.submittedAt}>{formatDateTime(submission.submittedAt)}</time>{" "}
+            · {statusLabel(submission.status)} · graded by {submission.gradedBy ?? "—"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -129,7 +131,7 @@ export function SubmissionCard({ submission }: { submission: TeacherSubmission }
       <div className="rounded-md border border-border bg-background p-3">
         <p className="text-xs text-muted-foreground">Student answer</p>
         <p dir="auto" className="mt-1 whitespace-pre-wrap font-mono text-sm text-foreground">
-          {answerText(submission.answer)}
+          {answerText(submission)}
         </p>
       </div>
 
