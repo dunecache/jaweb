@@ -60,6 +60,7 @@ export function LiveExercisesStrip({
             <div className="flex items-center gap-3">
               <Button
                 size="sm"
+                nativeButton={false}
                 render={<Link to={`/teacher/exercises/${item.id}/monitor`} />}
                 className="shrink-0"
               >
