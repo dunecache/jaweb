@@ -367,6 +367,13 @@ describe("classes and students", () => {
     );
     expect(duplicate.status).toBe(409);
 
+    const padded = await request(
+      "/api/teacher/classes",
+      { method: "POST", headers, body: JSON.stringify({ name: `  ${existing.name}  ` }) },
+      teacherToken,
+    );
+    expect(padded.status).toBe(409);
+
     const badPosition = await request(
       "/api/teacher/classes",
       { method: "POST", headers, body: JSON.stringify({ name: "ZeroPos", position: 0 }) },

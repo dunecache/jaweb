@@ -24,13 +24,14 @@ function toDto(row: ClassRow): ClassDto {
 }
 
 async function assertNameAvailable(name: string, excludeId?: string): Promise<void> {
+  const normalized = name.trim().toLowerCase();
   const found = await db
     .select({ id: classes.id })
     .from(classes)
     .where(
       and(
         isNull(classes.archivedAt),
-        eq(sql`lower(${classes.name})`, name.toLowerCase()),
+        eq(sql`lower(trim(${classes.name}))`, normalized),
         excludeId ? ne(classes.id, excludeId) : undefined,
       ),
     )
@@ -74,7 +75,7 @@ export async function createClass(input: CreateClassRequest): Promise<ClassDto> 
   const position = input.position ?? Math.max(0, ...existing.map((row) => row.position)) + 1;
   const row: ClassRow = {
     id: newId(),
-    name: input.name,
+    name: input.name.trim(),
     position,
     archivedAt: null,
   };
@@ -127,7 +128,7 @@ export async function patchClass(id: string, input: PatchClassRequest): Promise<
 
   const updated: ClassRow = {
     id: row.id,
-    name: input.name ?? row.name,
+    name: input.name?.trim() ?? row.name,
     position: input.position ?? row.position,
     archivedAt: input.archived ? nowIso() : row.archivedAt,
   };

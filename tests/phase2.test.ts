@@ -259,3 +259,60 @@ describe("curriculum authoring", () => {
     }
   });
 });
+
+describe("module title uniqueness", () => {
+  it("rejects duplicate titles across casing and whitespace and frees archived titles", async () => {
+    const headers = { "content-type": "application/json" };
+    const created = await request("/api/teacher/modules", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ title: "  Unique Title  " }),
+    });
+    expect(created.status).toBe(201);
+    const first = (await created.json()) as { id: string; title: string };
+    expect(first.title).toBe("Unique Title");
+
+    const duplicate = await request("/api/teacher/modules", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ title: "unique title" }),
+    });
+    expect(duplicate.status).toBe(409);
+
+    const other = await request("/api/teacher/modules", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ title: "Another Title" }),
+    });
+    expect(other.status).toBe(201);
+    const second = (await other.json()) as { id: string };
+
+    const renamed = await request(`/api/teacher/modules/${second.id}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ title: " UNIQUE TITLE " }),
+    });
+    expect(renamed.status).toBe(409);
+
+    const selfRename = await request(`/api/teacher/modules/${first.id}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ title: "unique title" }),
+    });
+    expect(selfRename.status).toBe(200);
+
+    const archived = await request(`/api/teacher/modules/${first.id}`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ archived: true }),
+    });
+    expect(archived.status).toBe(200);
+
+    const reuse = await request("/api/teacher/modules", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ title: "Unique Title" }),
+    });
+    expect(reuse.status).toBe(201);
+  });
+});
