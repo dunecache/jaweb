@@ -234,7 +234,7 @@ Shared adapter contract: `grade(input) → GradeResult` and `test() → {ok, lat
 **9.2 Deterministic kinds (instant, `graded_by='auto'`):**
 
 - `single_choice`: score 1 iff selected id = correct id, else 0.
-- `multi_select`: all-or-nothing by default (score 1 iff exact set match). If `partial_credit=1`: `score = max(0, (hits − misses) / |correct|)` where `hits` = selected correct options, `misses` = selected incorrect options. The score is continuous; the verdict derives from §9.1.
+- `multi_select`: all-or-nothing by default (score 1 iff exact set match). If `partial_credit=1`: `score = min(1, hits / |correct|)` where `hits` = selected correct options. **No penalty for wrong selections** (human decision 2026-11-29): 1 of 3 correct = 1/3 even with a wrong pick, and all correct options selected = score 1 (verdict `correct`, full points) even if extras were also selected. The score is continuous; the verdict derives from §9.1.
 
 **9.3 Free-text pipeline (async, `status='grading'`):**
 
@@ -390,6 +390,6 @@ Clean and minimalist — warm near-white surfaces, precise sans, quiet chrome, s
 - Deploy target and domain (default assumption: any Node host via Docker).
 - LLM provider, model, and monthly budget — chosen by the human in the Settings UI (selection is a product feature, not a deploy-time constant); recommended default `gemini-2.5-flash-lite` on a free AI Studio key; payment path from Algeria verified at setup; Ollama local privacy fallback.
 - Sign-off on the Law 18-07 data-protection posture (local grading by default vs cloud provider + ANPDP authorization). Vercel deployments disable Ollama, so they always use a cloud provider and require that authorization sign-off; keep local grading for self-hosted instances.
-- Changes to scoring defaults or weights policy (§9.5).
+- Changes to scoring defaults or weights policy (§9.5). Multi-select partial credit is explicitly **no-penalty** as of 2026-11-29 (§9.2) — reintroducing a wrong-selection penalty needs a new human decision.
 - Adding roles, additional teachers, or self-signup (v1 fences; classes are already in v1).
 - Any exception to §10 (security invariants).

@@ -7,6 +7,9 @@ import { PlaceholderShell } from "@/components/app/placeholder-shell";
 import { useMe } from "@/lib/auth";
 
 // Route trees are code-split: teachers and students only download their own views.
+const ShowcasePage = lazy(() =>
+  import("@/routes/public/showcase-page").then((m) => ({ default: m.ShowcasePage })),
+);
 const LoginPage = lazy(() =>
   import("@/routes/login/login-page").then((m) => ({ default: m.LoginPage })),
 );
@@ -69,15 +72,10 @@ function RequireAuth({ requiredRole, children }: { requiredRole?: Role; children
   return <>{children}</>;
 }
 
-function HomeRedirect() {
-  const { data: user, isLoading } = useMe();
-  if (isLoading) return <GuardLoading />;
-  if (!user) return <Navigate to="/login" replace />;
-  return <Navigate to={user.role === "teacher" ? "/teacher" : "/student"} replace />;
-}
-
+// The public root is the project showcase. It never calls useMe(): main.tsx
+// hard-redirects to /login on any 401, which an anonymous visitor must not hit.
 const router = createBrowserRouter([
-  { path: "/", element: <HomeRedirect /> },
+  { path: "/", element: <ShowcasePage /> },
   { path: "/login", element: <LoginPage /> },
   {
     path: "/teacher",

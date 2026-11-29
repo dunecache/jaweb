@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { ApiError, apiRequest } from "@/lib/api";
 import { exercisesKey, usePreview, useQuestions } from "@/lib/authoring";
 import { useExercise } from "@/lib/exercise-query";
+import { formatDateTime } from "@/lib/format";
 
 type QuestionKind = "single_choice" | "multi_select" | "free_text";
 type DraftOption = { id: string; text: string; correct: boolean };
@@ -142,6 +143,25 @@ export function ExerciseEditorPage() {
   }
   const current: ExerciseDto = exercise.data;
   const detailsLocked = current.status === "live" || current.status === "closed";
+  // The server schedules a future opens_at instead of going live now (§7).
+  const schedulesExercise =
+    current.status === "scheduled" ||
+    (current.opensAt !== null && Date.parse(current.opensAt) > Date.now());
+  const goLiveDialog = schedulesExercise
+    ? {
+        label: "Schedule",
+        title: "Schedule this exercise?",
+        description: current.opensAt
+          ? `Students in its class will see it when it opens ${formatDateTime(current.opensAt)}. Until then, nobody can answer.`
+          : "Students will see it when it opens. Until then, nobody can answer.",
+        confirmLabel: "Schedule",
+      }
+    : {
+        label: "Go live",
+        title: "Start this exercise?",
+        description: "Students in its class will see it immediately.",
+        confirmLabel: "Go live",
+      };
 
   function changeKind(value: QuestionKind) {
     setKind(value);
@@ -278,10 +298,7 @@ export function ExerciseEditorPage() {
           {current.status === "draft" || current.status === "scheduled" ? (
             <ConfirmButton
               variant="default"
-              label="Go live"
-              title="Start this exercise?"
-              description="Students in its class will see it immediately."
-              confirmLabel="Go live"
+              {...goLiveDialog}
               onConfirm={() => lifecycle.mutate("live")}
             />
           ) : null}

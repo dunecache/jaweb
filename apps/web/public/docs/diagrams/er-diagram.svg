@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1780" width="1000" height="1780" font-family="Outfit, DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="fkarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7A8B99"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="1780" fill="#FAF9F5"/>
+  <rect x="0" y="0" width="1000" height="8" fill="#C96442"/>
+  <text x="26" y="46" font-size="28" font-weight="700" fill="#342F2B">Jaweb — modèle entité-relation</text>
+  <text x="26" y="74" font-size="15" fill="#6B645C">9 tables · schéma réel de apps/api/src/db/schema.ts et des migrations 0001–0005 · cardinalités 1:N</text>
+
+  <!-- ===================== Liens (dessinés derrière les tables) ===================== -->
+  <g fill="none" stroke="#7A8B99" stroke-width="2" marker-end="url(#fkarrow)" opacity="0.9">
+    <path d="M 176 292 L 176 540"/>
+    <path d="M 176 826 L 176 1100"/>
+    <path d="M 500 318 L 500 540"/>
+    <path d="M 326 230 L 338 230 L 338 620 L 350 620"/>
+    <path d="M 326 700 L 350 700"/>
+    <path d="M 500 1034 L 500 1120"/>
+    <path d="M 250 540 L 250 470 L 810 470 L 810 540"/>
+    <path d="M 650 620 L 674 620"/>
+    <path d="M 580 1034 L 660 1034 L 660 900 L 674 900"/>
+    <path d="M 650 1250 L 674 1250"/>
+    <path d="M 26 760 L 12 760 L 12 1075 L 674 1075"/>
+  </g>
+
+  <g fill="#C96442">
+    <circle cx="176" cy="416" r="11"/><circle cx="176" cy="962" r="11"/>
+    <circle cx="500" cy="428" r="11"/><circle cx="338" cy="470" r="11"/>
+    <circle cx="338" cy="700" r="11"/><circle cx="500" cy="1077" r="11"/>
+    <circle cx="520" cy="470" r="11"/><circle cx="662" cy="620" r="11"/>
+    <circle cx="660" cy="965" r="11"/><circle cx="662" cy="1250" r="11"/>
+    <circle cx="340" cy="1075" r="11"/>
+  </g>
+  <g fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="176" y="421">1</text><text x="176" y="967">2</text>
+    <text x="500" y="433">3</text><text x="338" y="475">4</text>
+    <text x="338" y="705">5</text><text x="500" y="1082">6</text>
+    <text x="520" y="475">7</text><text x="662" y="625">8</text>
+    <text x="660" y="970">9</text><text x="662" y="1255">10</text>
+    <text x="340" y="1080">11</text>
+  </g>
+
+  <!-- ===================== classes ===================== -->
+  <rect x="26" y="110" width="300" height="182" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="26" y="110" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="42" y="139" font-size="18" font-weight="700" fill="#342F2B">classes</text>
+  <text x="310" y="138" font-size="12" fill="#8A837A" text-anchor="end">5 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="42" y="170">id</text><text x="42" y="196">name</text><text x="42" y="222">position</text><text x="42" y="248">created_at</text><text x="42" y="274">archived_at</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="232" y="170">TEXT</text><text x="232" y="196">TEXT</text><text x="232" y="222">INTEGER</text><text x="232" y="248">TEXT</text><text x="232" y="274">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442"><text x="308" y="170" text-anchor="end">PK</text></g>
+  <g font-size="11" fill="#8A837A"><text x="308" y="421" text-anchor="end">index : position</text></g>
+
+  <!-- ===================== users ===================== -->
+  <rect x="26" y="540" width="300" height="286" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="26" y="540" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="42" y="569" font-size="18" font-weight="700" fill="#342F2B">users</text>
+  <text x="310" y="568" font-size="12" fill="#8A837A" text-anchor="end">9 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="42" y="600">id</text><text x="42" y="626">username</text><text x="42" y="652">display_name</text><text x="42" y="678">role</text><text x="42" y="704">password_hash</text><text x="42" y="730">class_id</text><text x="42" y="756">created_at</text><text x="42" y="782">archived_at</text><text x="42" y="808">  (énum. : teacher | student)</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="232" y="600">TEXT</text><text x="232" y="626">TEXT</text><text x="232" y="652">TEXT</text><text x="232" y="678">TEXT</text><text x="232" y="704">TEXT</text><text x="232" y="730">TEXT</text><text x="232" y="756">TEXT</text><text x="232" y="782">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end">
+    <text x="308" y="600">PK</text><text x="308" y="626">U*</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#7A8B99" text-anchor="end"><text x="308" y="730">FK</text></g>
+
+  <!-- ===================== sessions ===================== -->
+  <rect x="26" y="1100" width="300" height="208" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="26" y="1100" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="42" y="1129" font-size="18" font-weight="700" fill="#342F2B">sessions</text>
+  <text x="310" y="1128" font-size="12" fill="#8A837A" text-anchor="end">6 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="42" y="1160">id</text><text x="42" y="1186">user_id</text><text x="42" y="1212">token_hash</text><text x="42" y="1238">expires_at</text><text x="42" y="1264">created_at</text><text x="42" y="1290">last_used_at</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="232" y="1160">TEXT</text><text x="232" y="1186">TEXT</text><text x="232" y="1212">TEXT</text><text x="232" y="1238">TEXT</text><text x="232" y="1264">TEXT</text><text x="232" y="1290">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="308" y="1160">PK</text><text x="308" y="1212">U*</text></g>
+  <g font-size="12" font-weight="700" fill="#7A8B99" text-anchor="end"><text x="308" y="1186">FK</text></g>
+
+  <!-- ===================== modules ===================== -->
+  <rect x="350" y="110" width="300" height="208" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="350" y="110" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="366" y="139" font-size="18" font-weight="700" fill="#342F2B">modules</text>
+  <text x="634" y="138" font-size="12" fill="#8A837A" text-anchor="end">6 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="366" y="170">id</text><text x="366" y="196">title</text><text x="366" y="222">description</text><text x="366" y="248">position</text><text x="366" y="274">created_at</text><text x="366" y="300">archived_at</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="556" y="170">TEXT</text><text x="556" y="196">TEXT</text><text x="556" y="222">TEXT</text><text x="556" y="248">INTEGER</text><text x="556" y="274">TEXT</text><text x="556" y="300">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="632" y="170">PK</text></g>
+
+  <!-- ===================== exercises ===================== -->
+  <rect x="350" y="540" width="300" height="494" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="350" y="540" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="366" y="569" font-size="18" font-weight="700" fill="#342F2B">exercises</text>
+  <text x="634" y="568" font-size="12" fill="#8A837A" text-anchor="end">17 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="366" y="600">id</text><text x="366" y="626">module_id</text><text x="366" y="652">class_id</text><text x="366" y="678">title</text><text x="366" y="704">description</text><text x="366" y="730">type</text><text x="366" y="756">status</text><text x="366" y="782">verdict_visibility</text><text x="366" y="808">opens_at</text><text x="366" y="834">closes_at</text><text x="366" y="860">speed_window_seconds</text><text x="366" y="886">weight_correct</text><text x="366" y="912">weight_speed</text><text x="366" y="938">created_by</text><text x="366" y="964">created_at</text><text x="366" y="990">updated_at</text><text x="366" y="1016">  (énum. applicative : 2 types, 4 statuts)</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="556" y="600">TEXT</text><text x="556" y="626">TEXT</text><text x="556" y="652">TEXT</text><text x="556" y="678">TEXT</text><text x="556" y="704">TEXT</text><text x="556" y="730">TEXT</text><text x="556" y="756">TEXT</text><text x="556" y="782">TEXT</text><text x="556" y="808">TEXT</text><text x="556" y="834">TEXT</text><text x="556" y="860">INTEGER</text><text x="556" y="886">REAL</text><text x="556" y="912">REAL</text><text x="556" y="938">TEXT</text><text x="556" y="964">TEXT</text><text x="556" y="990">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="632" y="600">PK</text></g>
+  <g font-size="12" font-weight="700" fill="#7A8B99" text-anchor="end">
+    <text x="632" y="626">FK</text><text x="632" y="652">FK</text><text x="632" y="938">FK</text>
+  </g>
+
+  <!-- ===================== questions ===================== -->
+  <rect x="350" y="1120" width="300" height="390" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="350" y="1120" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="366" y="1149" font-size="18" font-weight="700" fill="#342F2B">questions</text>
+  <text x="634" y="1148" font-size="12" fill="#8A837A" text-anchor="end">13 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="366" y="1180">id</text><text x="366" y="1206">exercise_id</text><text x="366" y="1232">position</text><text x="366" y="1258">prompt</text><text x="366" y="1284">kind</text><text x="366" y="1310">options</text><text x="366" y="1336">correct_option_ids</text><text x="366" y="1362">model_answer</text><text x="366" y="1388">key_points</text><text x="366" y="1414">aliases</text><text x="366" y="1440">points</text><text x="366" y="1466">partial_credit</text><text x="366" y="1492">created_at</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="556" y="1180">TEXT</text><text x="556" y="1206">TEXT</text><text x="556" y="1232">INTEGER</text><text x="556" y="1258">TEXT</text><text x="556" y="1284">TEXT</text><text x="556" y="1310">JSON</text><text x="556" y="1336">JSON</text><text x="556" y="1362">TEXT</text><text x="556" y="1388">JSON</text><text x="556" y="1414">JSON</text><text x="556" y="1440">INTEGER</text><text x="556" y="1466">INTEGER</text><text x="556" y="1492">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="632" y="1180">PK</text></g>
+  <g font-size="12" font-weight="700" fill="#7A8B99" text-anchor="end"><text x="632" y="1206">FK</text></g>
+
+  <!-- ===================== provider_settings ===================== -->
+  <rect x="674" y="110" width="300" height="312" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="674" y="110" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="690" y="139" font-size="18" font-weight="700" fill="#342F2B">provider_settings</text>
+  <text x="958" y="138" font-size="12" fill="#8A837A" text-anchor="end">10 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="690" y="170">id = 'grading'</text><text x="690" y="196">provider</text><text x="690" y="222">model</text><text x="690" y="248">api_key_ciphertext</text><text x="690" y="274">api_key_last4</text><text x="690" y="300">base_url</text><text x="690" y="326">tested_at</text><text x="690" y="352">test_ok</text><text x="690" y="378">leaderboard_visibility</text><text x="690" y="404">updated_at</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="880" y="170">TEXT</text><text x="880" y="196">TEXT</text><text x="880" y="222">TEXT</text><text x="880" y="248">TEXT</text><text x="880" y="274">TEXT</text><text x="880" y="300">TEXT</text><text x="880" y="326">TEXT</text><text x="880" y="352">INTEGER</text><text x="880" y="378">TEXT</text><text x="880" y="404">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="956" y="170">PK</text></g>
+
+  <!-- ===================== participations ===================== -->
+  <rect x="674" y="540" width="300" height="208" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="674" y="540" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="690" y="569" font-size="18" font-weight="700" fill="#342F2B">participations</text>
+  <text x="958" y="568" font-size="12" fill="#8A837A" text-anchor="end">6 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="690" y="600">id</text><text x="690" y="626">exercise_id</text><text x="690" y="652">student_id</text><text x="690" y="678">started_at</text><text x="690" y="704">last_seen_at</text><text x="690" y="730">  (U* : exercise_id + student_id)</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="880" y="600">TEXT</text><text x="880" y="626">TEXT</text><text x="880" y="652">TEXT</text><text x="880" y="678">TEXT</text><text x="880" y="704">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="956" y="600">PK</text></g>
+  <g font-size="12" font-weight="700" fill="#7A8B99" text-anchor="end"><text x="956" y="626">FK</text><text x="956" y="652">FK</text></g>
+
+  <!-- ===================== submissions ===================== -->
+  <rect x="674" y="880" width="300" height="468" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="674" y="880" width="300" height="42" rx="12" fill="#F1E8E1"/>
+  <text x="690" y="909" font-size="18" font-weight="700" fill="#342F2B">submissions</text>
+  <text x="958" y="908" font-size="12" fill="#8A837A" text-anchor="end">16 colonnes</text>
+  <g font-size="14" fill="#342F2B">
+    <text x="690" y="940">id</text><text x="690" y="966">exercise_id</text><text x="690" y="992">question_id</text><text x="690" y="1018">student_id</text><text x="690" y="1044">answer</text><text x="690" y="1070">submitted_at</text><text x="690" y="1096">status</text><text x="690" y="1122">score</text><text x="690" y="1148">verdict</text><text x="690" y="1174">feedback</text><text x="690" y="1200">graded_by</text><text x="690" y="1226">graded_at</text><text x="690" y="1252">points</text><text x="690" y="1278">flagged</text><text x="690" y="1304">archived_at</text><text x="690" y="1330">  (U* : question_id + student_id)</text>
+  </g>
+  <g font-size="12" fill="#8A837A">
+    <text x="880" y="940">TEXT</text><text x="880" y="966">TEXT</text><text x="880" y="992">TEXT</text><text x="880" y="1018">TEXT</text><text x="880" y="1044">JSON</text><text x="880" y="1070">TEXT</text><text x="880" y="1096">TEXT</text><text x="880" y="1122">REAL</text><text x="880" y="1148">TEXT</text><text x="880" y="1174">TEXT</text><text x="880" y="1200">TEXT</text><text x="880" y="1226">TEXT</text><text x="880" y="1252">INTEGER</text><text x="880" y="1278">INTEGER</text><text x="880" y="1304">TEXT</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#C96442" text-anchor="end"><text x="956" y="940">PK</text></g>
+  <g font-size="12" font-weight="700" fill="#7A8B99" text-anchor="end">
+    <text x="956" y="966">FK</text><text x="956" y="992">FK</text><text x="956" y="1018">FK</text>
+  </g>
+
+  <!-- ===================== Légende ===================== -->
+  <rect x="26" y="1544" width="948" height="208" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <text x="42" y="1574" font-size="17" font-weight="700" fill="#342F2B">Légende et correspondance des clés étrangères</text>
+  <text x="42" y="1600" font-size="12.5" fill="#342F2B"><tspan fill="#C96442" font-weight="700">PK</tspan> clé primaire (TEXT, UUID)    <tspan fill="#7A8B99" font-weight="700">FK</tspan> clé étrangère    <tspan fill="#C96442" font-weight="700">U*</tspan> index UNIQUE (le dernier est partiel : archived_at IS NULL)</text>
+  <g font-size="12.5" fill="#342F2B">
+    <text x="42" y="1624">1  users.class_id → classes.id</text>
+    <text x="42" y="1644">2  sessions.user_id → users.id</text>
+    <text x="42" y="1664">3  exercises.module_id → modules.id</text>
+    <text x="42" y="1684">4  exercises.class_id → classes.id</text>
+    <text x="42" y="1704">5  exercises.created_by → users.id</text>
+    <text x="42" y="1724">6  questions.exercise_id → exercises.id</text>
+    <text x="510" y="1624">7  participations.exercise_id → exercises.id</text>
+    <text x="510" y="1644">8  participations.student_id → users.id</text>
+    <text x="510" y="1664">9  submissions.exercise_id → exercises.id</text>
+    <text x="510" y="1684">10 submissions.question_id → questions.id</text>
+    <text x="510" y="1704">11 submissions.student_id → users.id</text>
+    <text x="510" y="1724">Toutes les FK : ON DELETE NO ACTION</text>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 730" width="1040" height="730" font-family="Outfit, DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#C96442"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8A837A"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="730" fill="#FAF9F5"/>
+  <rect x="0" y="0" width="1040" height="8" fill="#C96442"/>
+
+  <text x="40" y="48" font-size="27" font-weight="700" fill="#342F2B">Jaweb — architecture technique</text>
+  <text x="40" y="76" font-size="16" fill="#6B645C">État du code : SPA React 19 · API Hono 4 · libSQL/Turso · contrats zod partagés</text>
+
+  <!-- Navigateur -->
+  <rect x="40" y="110" width="250" height="180" rx="14" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <rect x="40" y="110" width="250" height="40" rx="14" fill="#F1E8E1"/>
+  <text x="58" y="137" font-size="19" font-weight="700" fill="#342F2B">Navigateur</text>
+  <text x="58" y="176" font-size="16" fill="#342F2B">React 19 (Vite)</text>
+  <text x="58" y="202" font-size="16" fill="#342F2B">React Router 7</text>
+  <text x="58" y="228" font-size="16" fill="#342F2B">TanStack Query</text>
+  <text x="58" y="254" font-size="15" fill="#6B645C">polling adaptatif 5 → 30 s</text>
+  <text x="58" y="278" font-size="15" fill="#6B645C">brouillons localStorage</text>
+
+  <!-- API -->
+  <rect x="352" y="110" width="344" height="248" rx="14" fill="#FFFFFF" stroke="#C96442" stroke-width="2"/>
+  <rect x="352" y="110" width="344" height="40" rx="14" fill="#C96442"/>
+  <text x="370" y="137" font-size="19" font-weight="700" fill="#FFFFFF">API Hono 4 · Node 22</text>
+  <text x="370" y="178" font-size="16" fill="#342F2B">middleware : auth · rôle · origine · erreurs</text>
+  <text x="370" y="206" font-size="16" fill="#342F2B">routes : /auth · /teacher · /student</text>
+  <text x="370" y="232" font-size="16" fill="#342F2B">/leaderboard · /health</text>
+  <text x="370" y="260" font-size="16" fill="#342F2B">services : scoring · cycle de vie</text>
+  <text x="370" y="286" font-size="16" fill="#342F2B">classement · surveillant</text>
+  <text x="370" y="318" font-size="15" fill="#6B645C">file de notation en mémoire (présente,</text>
+  <text x="370" y="340" font-size="15" fill="#6B645C">non active sur le chemin de soumission)</text>
+
+  <!-- Contrats partagés -->
+  <rect x="352" y="398" width="344" height="104" rx="14" fill="#F6F2EC" stroke="#DAD6CE" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="370" y="428" font-size="18" font-weight="700" fill="#342F2B">@jaweb/shared — zod 4</text>
+  <text x="370" y="456" font-size="15" fill="#342F2B">contrats requête / réponse</text>
+  <text x="370" y="480" font-size="15" fill="#342F2B">unions de réponses · normalisation</text>
+
+  <!-- ORM -->
+  <rect x="744" y="150" width="256" height="106" rx="14" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <text x="762" y="181" font-size="18" font-weight="700" fill="#342F2B">Drizzle ORM</text>
+  <text x="762" y="209" font-size="15" fill="#342F2B">drizzle-orm / drizzle-kit</text>
+  <text x="762" y="235" font-size="15" fill="#6B645C">migrations SQL versionnées</text>
+
+  <!-- Base -->
+  <rect x="744" y="306" width="256" height="140" rx="14" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <text x="762" y="337" font-size="18" font-weight="700" fill="#342F2B">Turso / libSQL</text>
+  <text x="762" y="365" font-size="15" fill="#342F2B">@libsql/client</text>
+  <text x="762" y="393" font-size="15" fill="#342F2B">file:./local.db (développement)</text>
+  <text x="762" y="421" font-size="15" fill="#342F2B">libsql://… (production)</text>
+
+  <!-- Auth -->
+  <rect x="40" y="336" width="250" height="196" rx="14" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <text x="58" y="367" font-size="18" font-weight="700" fill="#342F2B">Authentification</text>
+  <text x="58" y="395" font-size="15" fill="#342F2B">argon2id m=19456 t=2 p=1</text>
+  <text x="58" y="421" font-size="15" fill="#342F2B">jeton 32 octets → SHA-256</text>
+  <text x="58" y="447" font-size="15" fill="#342F2B">cookie httpOnly, SameSite=Lax</text>
+  <text x="58" y="473" font-size="15" fill="#342F2B">COOKIE_SECURE = auto</text>
+  <text x="58" y="503" font-size="14" fill="#6B645C">session en base, glissante 7 jours</text>
+
+  <!-- LLM optionnel -->
+  <rect x="352" y="546" width="344" height="116" rx="14" fill="#F1EFEA" stroke="#8A837A" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="370" y="576" font-size="17" font-weight="700" fill="#6B645C">Fournisseurs LLM (optionnels)</text>
+  <text x="370" y="602" font-size="14" fill="#6B645C">google · opencode · openai · anthropic</text>
+  <text x="370" y="624" font-size="14" fill="#6B645C">openrouter · ollama · fake (tests)</text>
+  <text x="370" y="649" font-size="13" font-weight="700" fill="#C96442">désactivé pour la notation automatique</text>
+
+  <!-- Flux principaux -->
+  <path d="M 290 178 L 352 178" fill="none" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="272" y="150" width="98" height="22" rx="5" fill="#FAF9F5"/>
+  <text x="279" y="166" font-size="13" fill="#C96442">/api/* · JSON</text>
+
+  <path d="M 696 224 L 744 203" fill="none" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 872 256 L 872 306" fill="none" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <path d="M 290 280 C 322 280 330 420 352 430" fill="none" stroke="#8A837A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <path d="M 450 398 L 450 358" fill="none" stroke="#8A837A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+
+  <path d="M 290 400 C 320 400 330 320 352 300" fill="none" stroke="#8A837A" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <text x="44" y="325" font-size="13" fill="#6B645C">session et rôle vérifiés côté serveur</text>
+
+  <path d="M 524 358 L 524 546" fill="none" stroke="#8A837A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <text x="536" y="524" font-size="13" fill="#6B645C">pipeline conservé, non actif</text>
+
+  <!-- Légende -->
+  <rect x="744" y="486" width="256" height="176" rx="14" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
+  <text x="762" y="516" font-size="17" font-weight="700" fill="#342F2B">Légende</text>
+  <path d="M 762 542 L 798 542" stroke="#C96442" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="808" y="547" font-size="14" fill="#342F2B">flux actif</text>
+  <path d="M 762 572 L 798 572" stroke="#8A837A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <text x="808" y="577" font-size="14" fill="#342F2B">contrat / chemin inactif</text>
+  <text x="762" y="612" font-size="14" fill="#6B645C">Production Vercel : /api/* → API,</text>
+  <text x="762" y="634" font-size="14" fill="#6B645C">les autres chemins → SPA.</text>
+  <text x="762" y="656" font-size="13" fill="#6B645C">Statut calculé à la lecture, sans timer.</text>
+</svg>

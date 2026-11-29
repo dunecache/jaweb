@@ -24,6 +24,10 @@ export function gradeObjective(question: QuestionDto, answer: Answer): number | 
     if (exact) return 1;
     if (!question.partialCredit || correct.length === 0) return 0;
     const hits = [...selected].filter((id) => correctSet.has(id)).length;
+    // No-penalty policy (human decision 2026-11-29, AGENTS §9.2): wrong
+    // selections do not reduce the award. Selecting every correct option
+    // scores 1 even with extras — do not switch to (hits - misses) without
+    // a new human decision.
     return Math.max(0, Math.min(1, hits / correct.length));
   }
   return null;
