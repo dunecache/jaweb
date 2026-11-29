@@ -147,7 +147,7 @@
   <rect x="674" y="540" width="300" height="208" rx="12" fill="#FFFFFF" stroke="#DAD6CE" stroke-width="1.5"/>
   <rect x="674" y="540" width="300" height="42" rx="12" fill="#F1E8E1"/>
   <text x="690" y="569" font-size="18" font-weight="700" fill="#342F2B">participations</text>
-  <text x="958" y="568" font-size="12" fill="#8A837A" text-anchor="end">6 colonnes</text>
+  <text x="958" y="568" font-size="12" fill="#8A837A" text-anchor="end">5 colonnes</text>
   <g font-size="14" fill="#342F2B">
     <text x="690" y="600">id</text><text x="690" y="626">exercise_id</text><text x="690" y="652">student_id</text><text x="690" y="678">started_at</text><text x="690" y="704">last_seen_at</text><text x="690" y="730">  (U* : exercise_id + student_id)</text>
   </g>
